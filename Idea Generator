@@ -1,0 +1,74 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+void main() => runApp(IdeaGeneratorApp());
+
+class IdeaGeneratorApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Idea Generator',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: IdeaGeneratorScreen(),
+    );
+  }
+}
+
+class IdeaGeneratorScreen extends StatefulWidget {
+  @override
+  _IdeaGeneratorScreenState createState() => _IdeaGeneratorScreenState();
+}
+
+class _IdeaGeneratorScreenState extends State<IdeaGeneratorScreen> {
+  final List<String> ideas = [
+    'Start a blog about your hobbies.',
+    'Learn a new language.',
+    'Create a DIY home decor project.',
+    'Write a short story.',
+    'Plan a weekend trip.',
+    'Develop a mobile app idea.',
+    'Bake a new recipe.',
+    'Start a fitness challenge.',
+    'Organize your workspace.',
+    'Try a new art technique.'
+  ];
+
+  String currentIdea = 'Press the button to generate an idea!';
+
+  void generateIdea() {
+    final random = Random();
+    setState(() {
+      currentIdea = ideas[random.nextInt(ideas.length)];
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Idea Generator'),
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(16.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              currentIdea,
+              style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold),
+              textAlign: TextAlign.center,
+            ),
+            SizedBox(height: 30),
+            ElevatedButton(
+              onPressed: generateIdea,
+              child: Text('Generate New Idea'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
